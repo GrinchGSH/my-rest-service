@@ -1,0 +1,44 @@
+### 1. Валидный запрос
+REQUEST  {"uid": "1", "operationUid": "op-1", "systemTime": "2023-10-07T07:47:56.503Z", "communicationId": 10}
+RESPONSE {"code":"success","errorCode":"","errorMessage":"","operationUid":"op-1","systemTime":"2023-10-07T07:47:56.503Z","uid":"1"}
+HTTP_STATUS:200
+
+### 2. Пустой uid
+REQUEST  {"uid": "", "operationUid": "op-1", "systemTime": "2023-10-07T07:47:56.503Z", "communicationId": 10}
+RESPONSE {"code":"failed","errorCode":"ValidationException","errorMessage":"Ошибка валидации","operationUid":null,"systemTime":null,"uid":null}
+HTTP_STATUS:200
+
+### 3. Пустой operationUid
+REQUEST  {"uid": "2", "operationUid": "", "systemTime": "2023-10-07T07:47:56.503Z", "communicationId": 10}
+RESPONSE {"code":"failed","errorCode":"ValidationException","errorMessage":"Ошибка валидации","operationUid":null,"systemTime":null,"uid":null}
+HTTP_STATUS:200
+
+### 4. Пустой systemTime
+REQUEST  {"uid": "3", "operationUid": "op-3", "systemTime": "", "communicationId": 10}
+RESPONSE {"code":"failed","errorCode":"ValidationException","errorMessage":"Ошибка валидации","operationUid":null,"systemTime":null,"uid":null}
+HTTP_STATUS:200
+
+### 5. communicationId = 0
+REQUEST  {"uid": "4", "operationUid": "op-4", "systemTime": "2023-10-07T07:47:56.503Z", "communicationId": 0}
+RESPONSE {"code":"failed","errorCode":"ValidationException","errorMessage":"Ошибка валидации","operationUid":null,"systemTime":null,"uid":null}
+HTTP_STATUS:200
+
+### 6. communicationId = 100001
+REQUEST  {"uid": "5", "operationUid": "op-5", "systemTime": "2023-10-07T07:47:56.503Z", "communicationId": 100001}
+RESPONSE {"code":"failed","errorCode":"ValidationException","errorMessage":"Ошибка валидации","operationUid":null,"systemTime":null,"uid":null}
+HTTP_STATUS:200
+
+### 7. uid длиннее 32 символов
+REQUEST  {"uid": "uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu", "operationUid": "op-6", "systemTime": "2023-10-07T07:47:56.503Z", "communicationId": 10}
+RESPONSE {"code":"failed","errorCode":"ValidationException","errorMessage":"Ошибка валидации","operationUid":null,"systemTime":null,"uid":null}
+HTTP_STATUS:200
+
+### 8. Все ошибки валидации вместе
+REQUEST  {"uid": "", "operationUid": "", "systemTime": "", "communicationId": 0}
+RESPONSE {"code":"failed","errorCode":"ValidationException","errorMessage":"Ошибка валидации","operationUid":null,"systemTime":null,"uid":null}
+HTTP_STATUS:200
+
+### 9. uid = 123 (UnsupportedCodeException)
+REQUEST  {"uid": "123", "operationUid": "op-7", "systemTime": "2023-10-07T07:47:56.503Z", "communicationId": 10}
+RESPONSE {"code":"failed","errorCode":"UnsupportedCodeException","errorMessage":"Не поддерживаемая ошибка","operationUid":null,"systemTime":null,"uid":null}
+HTTP_STATUS:200
